@@ -50,6 +50,8 @@ pip install "git+https://github.com/PerryLink/Few-Shot-Selector.git"
 few-shot-selector init
 ```
 
+`init` is idempotent: it upserts the bundled examples by id, so it can be re-run without duplicate-id errors.
+
 ## Usage
 
 ```bash

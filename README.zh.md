@@ -47,6 +47,8 @@ pip install "git+https://github.com/PerryLink/Few-Shot-Selector.git"
 few-shot-selector init
 ```
 
+`init` 是幂等的：按 id 使用 upsert 写入内置示例，可重复运行而不会因重复 ID 报错。
+
 ## 使用方法
 
 ```bash

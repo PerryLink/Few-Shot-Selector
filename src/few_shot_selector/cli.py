@@ -14,6 +14,13 @@ app = typer.Typer(help="动态选择最相关的 few-shot 示例")
 console = Console()
 
 
+def format_similarity(distance):
+    """把 Chroma 余弦距离格式化为相似度；0.0 距离必须显示 100%。"""
+    if distance is None:
+        return "N/A"
+    return f"{(1 - distance) * 100:.1f}%"
+
+
 @app.command()
 def query(
     question: str = typer.Argument(..., help="用户问题"),
@@ -33,7 +40,7 @@ def query(
         table.add_column("相似度", justify="right", style="yellow")
 
         for ex in examples:
-            similarity = f"{(1 - ex['distance']) * 100:.1f}%" if ex['distance'] else "N/A"
+            similarity = format_similarity(ex['distance'])
             table.add_row(
                 ex['id'],
                 ex['category'],
@@ -66,7 +73,7 @@ def init():
             selector = FewShotSelector()
             selector.initialize_database(qa_pairs)
 
-        console.print(f"[green]成功初始化数据库,共加载 {len(qa_pairs)} 条 QA 数据[/green]")
+        console.print(f"[green]成功写入数据库（可重复执行），共 {len(qa_pairs)} 条 QA 数据[/green]")
 
     except FileNotFoundError as e:
         console.print(f"[red]错误: {e}[/red]")
